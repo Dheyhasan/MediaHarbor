@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+/* Optionale globale Styles */
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  @apply bg-gray-900 text-white;
+}
+
+/* Indeterminate progress bar */
+.indeterminate {
+  position: relative;
+  overflow: hidden;
+}
+.indeterminate::before {
+  content: "";
+  position: absolute;
+  left: -40%;
+  width: 40%;
+  top: 0;
+  bottom: 0;
+  animation: indeterminate 1.2s infinite ease-in-out;
+  background: rgb(239 68 68); /* red-500 */
+  border-radius: inherit;
+}
+@keyframes indeterminate {
+  0% {
+    left: -40%;
+    width: 40%;
+  }
+  50% {
+    left: 30%;
+    width: 40%;
+  }
+  100% {
+    left: 100%;
+    width: 40%;
+  }
+}
